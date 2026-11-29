@@ -1,0 +1,9 @@
+# 競賽時使用 Python 3.12.10。
+# GPU 版 torch 要先從 PyTorch 的 CUDA 索引安裝，再安裝本檔其餘套件：
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+numpy==2.5.3
+pandas==2.2.3
+scipy==1.18.1
+lightgbm==4.7.0
+scikit-learn==1.9.1

@@ -1,0 +1,22 @@
+# 競賽資料及其衍生檔一律不進版本庫（棋譜、玩家識別碼、特徵、預測、模型權重、提交檔）
+go_data/
+outputs/
+submission_rank.csv
+**/data/
+*.npz
+*.npy
+*.pkl
+*.pth
+*.pt
+*.csv
+*.json
+*.zip
+*.log
+experiments/**/*.txt
+katago_logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
