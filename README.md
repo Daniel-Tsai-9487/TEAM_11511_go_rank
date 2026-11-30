@@ -184,9 +184,13 @@ bash scripts/reproduce.sh data base
 
 ## 9. 在 Google Colab 上執行
 
-**本程式庫在 Windows 上開發與執行，沒有在 Colab 上實測過。** 程式中 Windows 專用的部分只有防止背景降速的工具（其他系統上自動略過）與 `.bat` 檔。以下是依程式需求整理的設定方式。
+**本程式庫在 Windows 上開發與執行，沒有在 Colab 上實測過。** 程式中 Windows 專用的部分只有防止背景降速的工具（其他系統上自動略過）與 `.bat` 檔。
 
-1. 取得程式庫並安裝套件。Colab 預裝的 torch 版本可能不同；`requirements.txt` 指定的是競賽時版本。
+設定筆記本：[`colab_setup.ipynb`](colab_setup.ipynb)（[在 Colab 開啟](https://colab.research.google.com/github/Daniel-Tsai-9487/TEAM_11511_go_rank/blob/main/colab_setup.ipynb)）。內容包含取得程式碼、安裝套件、下載引擎與外部權重、用手寫棋譜示範特徵抽取（不需競賽資料），以及放置競賽資料後的執行指令。建議執行階段版本 `2026.10`（預裝 PyTorch 2.11.0）。OpenCL 版引擎無法啟動時，筆記本可改用 KataGo v1.18.2 的 CUDA 版（v1.18.1 發行說明建議 CUDA 使用者改用此版）。
+
+以下是筆記本採用的主要設定步驟。
+
+1. 取得程式庫並安裝套件。保留 Colab 預裝的 torch 與 numpy；`requirements.txt` 指定的是競賽時版本。
 
 ```bash
 pip install lightgbm==4.7.0 scikit-learn==1.9.1
@@ -226,6 +230,7 @@ export KATAGO_EXE=/content/katago/katago
 src/                                 共用模組（設定、SGF、資料、模型、計分）
 *.py、run_*.sh（根目錄）               基礎模型、KataGo 特徵、題目層
 scripts/reproduce.sh                  整條流程的分階段腳本
+colab_setup.ipynb                     Google Colab 設定筆記本
 server_katago_ft/kg_make_index.py     序列模型索引
 experiments/
   hd_v11_2026-11-02/                  讓子查表
