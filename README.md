@@ -184,7 +184,7 @@ bash scripts/reproduce.sh data base
 
 ## 9. 在 Google Colab 上執行
 
-**本程式庫在 Windows 上開發與執行，沒有在 Colab 上實測過。** 程式中 Windows 專用的部分只有防止背景降速的工具（其他系統上自動略過）與 `.bat` 檔。
+**本程式庫在 Windows 上開發與執行。** 設定筆記本於 2026-12-04 在 Colab（執行階段版本 `2026.10`、CPU）實測：第 1 到 5 節從頭執行成功，包括取得程式庫、安裝套件、下載 KataGo `v1.18.1` 的 Eigen（CPU）版與 humanv0 權重，以及用手寫棋譜完成特徵抽取示範。**GPU 後端（OpenCL、CUDA）與放置競賽資料後的各階段沒有在 Colab 實測過。** 程式中 Windows 專用的部分只有防止背景降速的工具（其他系統上自動略過）與 `.bat` 檔。
 
 設定筆記本：[`colab_setup.ipynb`](colab_setup.ipynb)（[在 Colab 開啟](https://colab.research.google.com/github/Daniel-Tsai-9487/TEAM_11511_go_rank/blob/main/colab_setup.ipynb)）。內容包含取得程式碼、安裝套件、下載引擎與外部權重、用手寫棋譜示範特徵抽取（不需競賽資料），以及放置競賽資料後的執行指令。建議執行階段版本 `2026.10`（預裝 PyTorch 2.11.0）。OpenCL 版引擎無法啟動時，筆記本可改用 KataGo v1.18.2 的 CUDA 版（v1.18.1 發行說明建議 CUDA 使用者改用此版）。
 
